@@ -52,3 +52,10 @@ func (s *Store) List() []Note {
 
 	return notes
 }
+
+func (s *Store) Get(id int) Note {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	return s.notes[id]
+}

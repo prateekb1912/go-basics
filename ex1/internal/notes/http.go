@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"strconv"
 	"strings"
 )
 
@@ -22,8 +23,22 @@ func NewHandler(store *Store) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /notes", h.create)
 	mux.HandleFunc("GET /notes", h.list)
+	mux.HandleFunc("GET /notes/{id}", h.get)
 
 	return mux
+}
+
+func (h *handler) get(w http.ResponseWriter, r *http.Request) {
+	idStr := r.PathValue("id")
+	id, err := strconv.Atoi(idStr)
+
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "invalid ID")
+		return
+	}
+
+	writeJSON(w, http.StatusAccepted, h.store.Get(id))
+
 }
 
 func (h *handler) list(w http.ResponseWriter, r *http.Request) {
