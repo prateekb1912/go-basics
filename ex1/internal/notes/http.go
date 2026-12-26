@@ -21,8 +21,13 @@ func NewHandler(store *Store) http.Handler {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /notes", h.create)
+	mux.HandleFunc("GET /notes", h.list)
 
 	return mux
+}
+
+func (h *handler) list(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusAccepted, h.store.List())
 }
 
 func (h *handler) create(w http.ResponseWriter, r *http.Request) {

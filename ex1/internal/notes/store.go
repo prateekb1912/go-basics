@@ -42,3 +42,13 @@ func (s *Store) Create(params CreateParams) Note {
 
 	return note
 }
+
+func (s *Store) List() []Note {
+	notes := []Note{}
+
+	for _, note := range s.notes {
+		notes = append(notes, note)
+	}
+
+	return notes
+}
