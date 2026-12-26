@@ -49,7 +49,9 @@ func (h *handler) getByID(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *handler) list(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusAccepted, h.store.List())
+	title := r.URL.Query().Get("title")
+
+	writeJSON(w, http.StatusAccepted, h.store.List(title))
 }
 
 func (h *handler) create(w http.ResponseWriter, r *http.Request) {

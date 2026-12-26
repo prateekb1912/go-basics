@@ -1,6 +1,9 @@
 package notes
 
-import "sync"
+import (
+	"strings"
+	"sync"
+)
 
 type Note struct {
 	ID          int    `json:"id"`
@@ -43,11 +46,13 @@ func (s *Store) Create(params CreateParams) Note {
 	return note
 }
 
-func (s *Store) List() []Note {
+func (s *Store) List(title string) []Note {
 	notes := []Note{}
 
 	for _, note := range s.notes {
-		notes = append(notes, note)
+		if strings.Contains(note.Title, title) {
+			notes = append(notes, note)
+		}
 	}
 
 	return notes
