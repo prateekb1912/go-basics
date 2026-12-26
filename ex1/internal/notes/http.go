@@ -23,12 +23,12 @@ func NewHandler(store *Store) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /notes", h.create)
 	mux.HandleFunc("GET /notes", h.list)
-	mux.HandleFunc("GET /notes/{id}", h.get)
+	mux.HandleFunc("GET /notes/{id}", h.getByID)
 
 	return mux
 }
 
-func (h *handler) get(w http.ResponseWriter, r *http.Request) {
+func (h *handler) getByID(w http.ResponseWriter, r *http.Request) {
 	idStr := r.PathValue("id")
 	id, err := strconv.Atoi(idStr)
 
@@ -37,7 +37,14 @@ func (h *handler) get(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, http.StatusAccepted, h.store.Get(id))
+	result, ok := h.store.GetByID(id)
+
+	if !ok {
+		writeError(w, http.StatusNotFound, "ID not found")
+		return
+	}
+
+	writeJSON(w, http.StatusAccepted, result)
 
 }
 
