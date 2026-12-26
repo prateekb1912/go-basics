@@ -1,7 +1,44 @@
 package notes
 
+import "sync"
+
 type Note struct {
-	ID          string `json:"id"`
+	ID          int    `json:"id"`
 	Title       string `json:"title"`
 	Description string `json:"description"`
+}
+
+type Store struct {
+	mu     sync.RWMutex
+	notes  map[int]Note
+	nextID int
+}
+
+type CreateParams struct {
+	Title       string
+	Description string
+}
+
+func NewStore() *Store {
+	newStore := make(map[int]Note)
+
+	return &Store{
+		notes:  newStore,
+		nextID: 1,
+	}
+}
+
+func (s *Store) Create(params CreateParams) *Store {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	note := Note{
+		ID:          s.nextID,
+		Title:       params.Title,
+		Description: params.Description,
+	}
+
+	s.notes[note.ID] = note
+	s.nextID++
+
+	return s
 }
