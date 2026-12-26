@@ -28,7 +28,7 @@ func NewStore() *Store {
 	}
 }
 
-func (s *Store) Create(params CreateParams) *Store {
+func (s *Store) Create(params CreateParams) Note {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	note := Note{
@@ -40,5 +40,5 @@ func (s *Store) Create(params CreateParams) *Store {
 	s.notes[note.ID] = note
 	s.nextID++
 
-	return s
+	return note
 }

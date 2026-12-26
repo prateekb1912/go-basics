@@ -9,11 +9,20 @@ import (
 
 type createRequest struct {
 	Title       string `json:"title"`
-	Description string `json:"description`
+	Description string `json:"description"`
 }
 
 type handler struct {
 	store *Store
+}
+
+func NewHandler(store *Store) http.Handler {
+	h := &handler{store: store}
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("POST /notes", h.create)
+
+	return mux
 }
 
 func (h *handler) create(w http.ResponseWriter, r *http.Request) {
@@ -29,7 +38,7 @@ func (h *handler) create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, http.StatusCreated, h.store.Create(CreateParams{req.Title, req.Description}))
+	writeJSON(w, http.StatusCreated, h.store.Create(CreateParams{Title: req.Title, Description: req.Description}))
 
 }
 
