@@ -44,7 +44,7 @@ func (h *handler) getByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, http.StatusAccepted, result)
+	writeJSON(w, http.StatusOK, result)
 
 }
 
